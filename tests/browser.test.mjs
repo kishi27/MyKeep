@@ -285,6 +285,34 @@ test("built MyKeep dist keeps PIN privacy, unsaved drafts, dates, and sort order
   let browser;
   try {
     browser = await chromium.launch({ channel: "chrome", headless: true });
+    await t.test("filters and sort share the top row on desktop and stack on mobile", async () => {
+      const context = await makeContext(browser, browserTargets()[0]);
+      try {
+        await mockApi(context);
+        const page = await context.newPage();
+        await page.goto(url);
+        const filters = page.locator(".list-filters");
+        const sort = page.locator("#note-sort");
+        for (const expanded of [false, true]) {
+          if (expanded) {
+            await filters.locator(".date-filter-panel summary").click();
+            await filters.locator(".saved-search-panel summary").click();
+          }
+          for (const width of [1440, 1024, 761, 760, 390]) {
+            await page.setViewportSize({ width, height: 900 });
+            const panel = await filters.boundingBox();
+            const select = await sort.boundingBox();
+            if (width > 760) {
+              assert.ok(Math.abs(panel.y - select.y) < 1, `width ${width}: filters start at ${panel.y}, sort at ${select.y}`);
+              assert.ok(panel.x + panel.width < select.x);
+            } else {
+              assert.ok(select.y + select.height <= panel.y);
+            }
+            await assertNoHorizontalOverflow(page);
+          }
+        }
+      } finally { await context.close(); }
+    });
     for (const target of browserTargets()) {
       await t.test(`${target.name}: PIN lock preserves an unsaved draft`, async () => {
         const context = await makeContext(browser, target, { fakeVisibility: true });

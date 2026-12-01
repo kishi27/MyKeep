@@ -1898,16 +1898,18 @@ function MyKeep() {
         </aside>
         <div className="main-content" ref={mainContentRef}>
       {(pullDistance > 0 || pullRefreshing) && <div className="pull-indicator" role="status" style={{ height: pullRefreshing ? 38 : Math.min(pullDistance, 80) }}>↻ {pullRefreshing ? t("更新中…") : pullDistance >= 70 ? t("離して更新") : t("引っ張って更新")}</div>}
-      <div className="list-toolbar">
-        <label htmlFor="note-sort">{t("並び順")}</label>
-        <select id="note-sort" aria-label={t("並び順")} value={sortOrder} onChange={(event) => setSortOrder(event.target.value as NoteSort)}>
-          <option value="updated_desc">{t("更新日時（新しい順）")}</option>
-          <option value="updated_asc">{t("更新日時（古い順）")}</option>
-          <option value="created_desc">{t("作成日時（新しい順）")}</option>
-          <option value="created_asc">{t("作成日時（古い順）")}</option>
-        </select>
+      <div className="list-controls">
+        <ListFilters criteria={{ view, search: searchInput, label: labelFilter, sort: sortOrder, dates: dateRange }} onDates={setDateRange} onLoad={loadSearch} />
+        <div className="list-toolbar">
+          <label htmlFor="note-sort">{t("並び順")}</label>
+          <select id="note-sort" aria-label={t("並び順")} value={sortOrder} onChange={(event) => setSortOrder(event.target.value as NoteSort)}>
+            <option value="updated_desc">{t("更新日時（新しい順）")}</option>
+            <option value="updated_asc">{t("更新日時（古い順）")}</option>
+            <option value="created_desc">{t("作成日時（新しい順）")}</option>
+            <option value="created_asc">{t("作成日時（古い順）")}</option>
+          </select>
+        </div>
       </div>
-      <ListFilters criteria={{ view, search: searchInput, label: labelFilter, sort: sortOrder, dates: dateRange }} onDates={setDateRange} onLoad={loadSearch} />
       {view === "trash" && <div className="trash-header">
         <p>{t("ゴミ箱内のメモは30日後に削除されます。")}</p>
         <button type="button" className="danger" disabled={working || importing || exporting || !counts?.views.trash} onClick={() => void clearTrash()}>{t("ゴミ箱を空にする")}</button>
