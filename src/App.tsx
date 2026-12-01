@@ -1788,6 +1788,7 @@ function MyKeep() {
     const contentImage = cardImage?.kind === "preview" && note.url && visiblePreview ? null : cardImage;
     const remainingDays = view === "trash" ? trashRemainingDays(note.deleted_at) : null;
     const createdDate = formatTimestamp(note.created_at, cardDateFormat);
+    const updatedDate = formatTimestamp(note.updated_at, cardDateFormat);
     const selected = selectedNoteIds.has(note.id);
     return (
       <article className={`card${selected ? " selected-card" : ""}`} data-color={note.color} data-note-id={note.id} key={note.id}
@@ -1817,7 +1818,10 @@ function MyKeep() {
         {remainingDays !== null && <p className="trash-countdown">
           {remainingDays > 0 ? t("完全削除まで あと{0}日", { 0: countFormat.format(remainingDays) }) : t("まもなく完全削除")}
         </p>}
-        {createdDate && <p className="card-created"><span>{t("作成")}</span><time dateTime={note.created_at}>{createdDate}</time></p>}
+        {(createdDate || updatedDate) && <p className="card-dates">
+          {createdDate && <span className="card-created">{t("作成")} <time dateTime={note.created_at}>{createdDate}</time></span>}
+          {updatedDate && <time className="card-updated" dateTime={note.updated_at}>{t("更新 {0}", { 0: updatedDate })}</time>}
+        </p>}
         {!selecting && <div className="card-actions">
           <button type="button" onClick={() => setReadingNote(note)} aria-label={t("{0}を読む", { 0: note.title || t("無題のメモ") })}>{t("読む")}</button>
           {view === "trash" ? <>

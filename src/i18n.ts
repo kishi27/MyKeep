@@ -123,7 +123,7 @@ const english = {
   "メモへ戻る": "Go to Notes", "検索": "Search", "タイトル・本文・URL": "Title, body or URL", "検索をクリア": "Clear search",
   "並び順": "Sort", "更新日時（新しい順）": "Updated (newest first)", "更新日時（古い順）": "Updated (oldest first)",
   "作成日時（新しい順）": "Created (newest first)", "作成日時（古い順）": "Created (oldest first)", "作成": "Created",
-  "作成日時": "Created", "更新日時": "Updated",
+  "作成日時": "Created", "更新日時": "Updated", "更新 {0}": "Updated {0}",
   "選択モードを終了": "Exit selection mode", "メモを選択": "Select notes", "選択を終了": "Exit selection", "選択": "Select",
   "更新": "Refresh", "設定メニュー": "Settings menu", "設定": "Settings", "新規メモ": "New note", "メニューを閉じる": "Close menu",
   "サイドバー": "Sidebar", "メモの表示": "Note views", "メモ": "Notes", "ピンあり": "Pinned", "ピンなし": "Unpinned",

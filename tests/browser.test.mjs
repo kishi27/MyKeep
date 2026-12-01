@@ -462,6 +462,12 @@ test("built MyKeep dist keeps PIN privacy, unsaved drafts, dates, and sort order
           const cardDates = await page.locator(".card-created time[datetime]").evaluateAll((elements) =>
             elements.map((element) => element.getAttribute("datetime")));
           assert.deepEqual(cardDates, NOTE_FIXTURES.map((note) => note.created_at));
+          const updatedDates = await page.locator(".card-updated").evaluateAll((dates) => dates.map(date => ({
+            timestamp: date.dateTime, label: date.textContent,
+            alignedRight: Math.abs(date.getBoundingClientRect().right - date.parentElement.getBoundingClientRect().right) < 1,
+          })));
+          assert.deepEqual(updatedDates.map(date => date.timestamp), NOTE_FIXTURES.map(note => note.updated_at));
+          assert.ok(updatedDates.every(date => /^更新 \d{4}\/\d{2}\/\d{2}$/.test(date.label) && date.alignedRight));
           await page.getByRole("button", { name: "作成が古いを編集" }).click();
           const editorDates = await page.locator(".editor-dates time[datetime]").evaluateAll((elements) =>
             elements.map((element) => element.getAttribute("datetime")));

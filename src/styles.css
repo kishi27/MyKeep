@@ -162,7 +162,9 @@ button.card-content:hover { background: #ffffff70; }
 .link-preview-details small { color: #666; }
 .link-preview-details > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; color: #555; font-size: .8rem; line-height: 1.4; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 12px; }
-.card-created { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 14px 2px; color: #777; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.card-dates { display: flex; flex-wrap: wrap; gap: 2px 6px; margin: 4px 14px 2px; color: #777; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.card-dates > * { white-space: nowrap; }
+.card-updated { margin-inline-start: auto; }
 .card-actions button { border: 0; border-radius: 7px; background: transparent; color: #555; padding: 7px; font-size: .84rem; }
 .card-actions button:hover:not(:disabled) { background: #f1f1ed; }
 .card-actions button.danger { color: #a52f2f; margin-right: 0; }
@@ -395,7 +397,7 @@ h2 { margin: 0; font-size: 1.15rem; }
 :root[data-theme="dark"] .trash-header p { color: #bcbdbd; }
 :root[data-theme="dark"] .close { color: #eeeae0; }
 :root[data-theme="dark"] .standalone-label-creator .new-label-row input { background: #282a2d; border-color: #55595d; color: #f4f1e9; }
-:root[data-theme="dark"] .list-toolbar, :root[data-theme="dark"] .card-created, :root[data-theme="dark"] .editor-dates { color: #bcbdbd; }
+:root[data-theme="dark"] .list-toolbar, :root[data-theme="dark"] .card-dates, :root[data-theme="dark"] .editor-dates { color: #bcbdbd; }
 :root[data-theme="dark"] .list-toolbar select { background: #303237; border-color: #63666a; color: #eeeae0; }
 :root[data-theme="dark"] .list-filters, :root[data-theme="dark"] .backup-record { border-color: #55595d; }
 :root[data-theme="dark"] .list-filters input, :root[data-theme="dark"] .list-filters select, :root[data-theme="dark"] .list-filters button { background: #303237; border-color: #63666a; color: #eeeae0; color-scheme: dark; }
